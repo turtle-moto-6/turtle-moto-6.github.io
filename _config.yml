@@ -1,3 +1,9 @@
 title: Turtle Moto 6
 lang: bg
 markdown: kramdown
+exclude:
+  - AGENTS.md
+  - docker
+  - .gitignore
+  - Gemfile
+  - Gemfile.lock
