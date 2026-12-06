@@ -1,0 +1,25 @@
+- id: golyamoto
+  name: Голямото
+  available: true
+  available_label: Свободно
+  badge_text: "Свободни места: 2, 3, 4, 5 и 6. Възможност за наемане на цялото помещение"
+- id: vip
+  name: ВИП мото паркинг
+  available: false
+  available_label: Резервиран
+  badge_text: Резервиран
+- id: suzuki
+  name: Зад Сузуки
+  available: true
+  available_label: Свободно
+  badge_text: Налично едно мото място
+- id: podzemieto
+  name: Подземието
+  available: false
+  available_label: Зает
+  badge_text: Зает
+- id: stadionat
+  name: Стадионът
+  available: false
+  available_label: Зает
+  badge_text: Зает
