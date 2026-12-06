@@ -28,6 +28,22 @@
         </div>
     </footer>
 
+    <script>
+        // Define dataLayer and the gtag function
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+
+        // Set default consent to 'denied' as a placeholder
+        // (Optionally restrict 'region' to EU/UK country codes, e.g., ['BG', 'DE', 'FR'])
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'analytics_storage': 'denied',
+            'wait_for_update': 500 // Waits 500ms for CMP/banner script to load before firing tags
+        });
+    </script>
+
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NFRPS6L6"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
