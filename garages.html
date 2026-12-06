@@ -89,6 +89,18 @@ permalink: /garages.html
         .garage-option h2 {
             margin-top: 20px;
         }
+        .garage-status-list {
+            margin: 20px 0 28px;
+            padding: 16px 20px;
+            border-radius: 8px;
+            background: #f4f4f4;
+        }
+        .garage-status-list h2 {
+            margin: 0 0 8px;
+        }
+        .garage-status-list ul {
+            padding-left: 20px;
+        }
         .garage-location {
             margin-top: 8px;
         }
@@ -282,11 +294,26 @@ permalink: /garages.html
             <h1>Гаражи и паркоместа</h1>
             <p>Разгледайте нашите предложения за съхранение на автомобили и мотоциклети:</p>
 
-            <section class="garage-option">
+            <section class="garage-status-list" aria-labelledby="garage-status-heading">
+                {% assign available_garages = site.data.garages | where: "available", true %}
+                {% if available_garages.size > 0 %}
+                    <h2 id="garage-status-heading">Свободни места:</h2>
+                    <ul>
+
+                            {% for garage in available_garages %}
+                            <li><a href="#{{ garage.id }}">{{ garage.name }}</a> — {{ garage.badge_text }}</li>
+                            {% endfor %}
+                {% else %}
+                    <h2>Няма свободни места в момента</h2>
+                {% endif %}
+                    </ul>
+            </section>
+
+            {% assign garage = site.data.garages | where: "id", "golyamoto" | first %}
+            <section class="garage-option {% if garage.available %}is-available{% else %}is-unavailable{% endif %}" id="golyamoto">
                 <h2>Голямото</h2>
-                <span class="availability-badge available">Свободени места: 2, 3, 4, 5 и 6
-                    <br>
-                    Възможност за наемане на цялото помещение</span>
+                {% if garage.available %}{% assign availability_class = "available" %}{% else %}{% assign availability_class = "busy" %}{% endif %}
+                <span class="availability-badge {{ availability_class }}">{{ garage.badge_text }}</span>
                 <div class="garage-gallery" aria-label="Снимки на гараж Голямото">
                     <a href="garages/go01.jpg" target="_blank" rel="noopener"><img src="garages/go01.jpg" alt="Гараж Голямото – снимка 1" loading="lazy"></a>
                     <a href="garages/go02.jpg" target="_blank" rel="noopener"><img src="garages/go02.jpg" alt="Гараж Голямото – снимка 2" loading="lazy"></a>
@@ -311,9 +338,11 @@ permalink: /garages.html
                 </details>
             </section>
 
-            <section class="garage-option">
+            {% assign garage = site.data.garages | where: "id", "vip" | first %}
+            <section class="garage-option {% if garage.available %}is-available{% else %}is-unavailable{% endif %}" id="vip">
                 <h2>ВИП мото паркинг</h2>
-                <span class="availability-badge busy">Резервиран</span>
+                {% if garage.available %}{% assign availability_class = "available" %}{% else %}{% assign availability_class = "busy" %}{% endif %}
+                <span class="availability-badge {{ availability_class }}">{{ garage.badge_text }}</span>
                 <p>Широк гараж, подходящ за огромни мотори като Honda Gold Wing</p>
                 <div class="garage-gallery" aria-label="Снимки на ВИП мото паркинг">
                     <a href="garages/vip01.jpg" target="_blank" rel="noopener"><img src="garages/vip01.jpg" alt="ВИП мото паркинг – снимка 1" loading="lazy"></a>
@@ -337,9 +366,11 @@ permalink: /garages.html
                 </details>
             </section>
 
-            <section class="garage-option">
+            {% assign garage = site.data.garages | where: "id", "suzuki" | first %}
+            <section class="garage-option {% if garage.available %}is-available{% else %}is-unavailable{% endif %}" id="suzuki">
                 <h2>Зад Сузуки</h2>
-                <span class="availability-badge available">Налично едно мото място</span>
+                {% if garage.available %}{% assign availability_class = "available" %}{% else %}{% assign availability_class = "busy" %}{% endif %}
+                <span class="availability-badge {{ availability_class }}">{{ garage.badge_text }}</span>
                 <div class="garage-gallery" aria-label="Снимки на гараж Зад Сузуки">
                     <a href="garages/suzuki/01.jpg" target="_blank" rel="noopener"><img src="garages/suzuki/01.jpg" alt="Гараж Зад Сузуки – снимка 1" loading="lazy"></a>
                     <a href="garages/suzuki/02.jpg" target="_blank" rel="noopener"><img src="garages/suzuki/02.jpg" alt="Гараж Зад Сузуки – снимка 2" loading="lazy"></a>
@@ -359,9 +390,11 @@ permalink: /garages.html
                 </details>
             </section>
 
-            <section class="garage-option">
+            {% assign garage = site.data.garages | where: "id", "podzemieto" | first %}
+            <section class="garage-option {% if garage.available %}is-available{% else %}is-unavailable{% endif %}" id="podzemieto">
                 <h2>Подземието</h2>
-                <span class="availability-badge busy">Зает</span>
+                {% if garage.available %}{% assign availability_class = "available" %}{% else %}{% assign availability_class = "busy" %}{% endif %}
+                <span class="availability-badge {{ availability_class }}">{{ garage.badge_text }}</span>
                 <div class="garage-gallery" aria-label="Снимки на гараж Подземието">
                     <a href="garages/p01.jpg" target="_blank" rel="noopener"><img src="garages/p01.jpg" alt="Гараж Подземието – снимка 1" loading="lazy"></a>
                     <a href="garages/p02.jpg" target="_blank" rel="noopener"><img src="garages/p02.jpg" alt="Гараж Подземието – снимка 2" loading="lazy"></a>
@@ -381,9 +414,12 @@ permalink: /garages.html
                     ></iframe>
                 </details>
             </section>
-            <section class="garage-option">
+
+            {% assign garage = site.data.garages | where: "id", "stadionat" | first %}
+            <section class="garage-option {% if garage.available %}is-available{% else %}is-unavailable{% endif %}" id="stadionat">
                 <h2>Стадионът</h2>
-                <span class="availability-badge busy">Зает</span>
+                {% if garage.available %}{% assign availability_class = "available" %}{% else %}{% assign availability_class = "busy" %}{% endif %}
+                <span class="availability-badge {{ availability_class }}">{{ garage.badge_text }}</span>
                 <p><strong>Тип:</strong> Гараж и паркомясто</p>
                 <p class="garage-location"><strong>Локация:</strong> гр. Пловдив, Стадион „Христо Ботев“</p>
                 <p><strong>Удобства:</strong> 🅿️ Партерен гараж и паркомясто, 📶 Интернет, 🚰 Вода, 🪴 Вода с маркуч, 🧼 Мивка, 🚿 Душ, ♨️ Топла вода, ⚡ Ток, 🔌 Зарядна станция за електромобили, 📹 Видеонаблюдение, 🚻 Тоалетна</p>
