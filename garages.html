@@ -295,15 +295,11 @@ permalink: /garages.html
             <p>Разгледайте нашите предложения за съхранение на автомобили и мотоциклети:</p>
 
             <section class="garage-status-list" aria-labelledby="garage-status-heading">
-                <h2 id="garage-status-heading">Наличност</h2>
+                <h2 id="garage-status-heading">Свободни места:</h2>
                 <ul>
                     {% assign available_garages = site.data.garages | where: "available", true %}
-                    {% assign unavailable_garages = site.data.garages | where: "available", false %}
                     {% for garage in available_garages %}
-                    <li><a href="#{{ garage.id }}">{{ garage.name }}</a> — {{ garage.available_label }}</li>
-                    {% endfor %}
-                    {% for garage in unavailable_garages %}
-                    <li><a href="#{{ garage.id }}">{{ garage.name }}</a> — {{ garage.available_label }}</li>
+                    <li><a href="#{{ garage.id }}">{{ garage.name }}</a> — {{ garage.badge_text }}</li>
                     {% endfor %}
                 </ul>
             </section>
