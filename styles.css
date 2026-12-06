@@ -5,6 +5,7 @@
     --gray: #2a2a2a;
     --text-light: #ffffff;
     --text-dark: #333333;
+    --text: #333333;
 }
 * {
     box-sizing: border-box;
@@ -98,4 +99,46 @@ footer {
     border-top: 1px solid var(--gray);
     font-size: 14px;
     color: #aaa;
+}
+
+.page-contacts,
+.page-garages,
+.page-trailer { line-height: 1.6; }
+.page-contacts .container,
+.page-garages .container,
+.page-trailer .container,
+.page-road-coaching .header-content,
+.page-road-coaching .container {
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+.page-contacts .header-content { gap: 20px; }
+.page-contacts h1 { margin: 20px 0 12px; }
+.page-garages .content-section,
+.page-trailer .content-section {
+    background: white;
+    padding: 40px;
+    margin-top: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.page-garages h1,
+.page-trailer h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: var(--dark);
+}
+.page-garages h2,
+.page-trailer h2 {
+    font-size: 22px;
+    margin: 25px 0 15px;
+    color: var(--dark);
+    border-left: 4px solid var(--primary);
+    padding-left: 10px;
+}
+.page-road-coaching { line-height: 1.65; }
+
+@media (max-width: 520px) {
+    .page-contacts .header-content { align-items: flex-start; flex-direction: column; }
 }
