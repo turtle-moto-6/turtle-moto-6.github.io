@@ -32,6 +32,9 @@ permalink: /garages.html
         .garage-location {
             margin-top: 8px;
         }
+        .garage-last-updated {
+            text-align: right;
+        }
         .garage-gallery {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -222,8 +225,9 @@ permalink: /garages.html
             <h1>Гаражи и паркоместа</h1>
             <p>Разгледайте нашите предложения за съхранение на автомобили и мотоциклети:</p>
 
+
             <section class="garage-status-list" aria-labelledby="garage-status-heading">
-                {% assign available_garages = site.data.garages | where: "available", true %}
+                {% assign available_garages = site.data.garages.items | where: "available", true %}
                 {% if available_garages.size > 0 %}
                     <h2 id="garage-status-heading">Свободни места:</h2>
                     <ul>
@@ -235,9 +239,10 @@ permalink: /garages.html
                     <h2>Няма свободни места в момента</h2>
                 {% endif %}
                     </ul>
+                <p class="garage-last-updated">Последно обновяване: <time datetime="{{ site.data.garages.last_updated | date: '%Y-%m-%d' }}">{{ site.data.garages.last_updated | date: "%d.%m.%Y" }}</time></p>
             </section>
 
-            {% assign garage = site.data.garages | where: "id", "golyamoto" | first %}
+            {% assign garage = site.data.garages.items | where: "id", "golyamoto" | first %}
             <section class="garage-option {% if garage.available %}is-available{% else %}is-unavailable{% endif %}" id="golyamoto">
                 <h2>Голямото</h2>
                 {% if garage.available %}{% assign availability_class = "available" %}{% else %}{% assign availability_class = "busy" %}{% endif %}
@@ -266,7 +271,7 @@ permalink: /garages.html
                 </details>
             </section>
 
-            {% assign garage = site.data.garages | where: "id", "vip" | first %}
+            {% assign garage = site.data.garages.items | where: "id", "vip" | first %}
             <section class="garage-option {% if garage.available %}is-available{% else %}is-unavailable{% endif %}" id="vip">
                 <h2>ВИП мото паркинг</h2>
                 {% if garage.available %}{% assign availability_class = "available" %}{% else %}{% assign availability_class = "busy" %}{% endif %}
@@ -294,7 +299,7 @@ permalink: /garages.html
                 </details>
             </section>
 
-            {% assign garage = site.data.garages | where: "id", "suzuki" | first %}
+            {% assign garage = site.data.garages.items | where: "id", "suzuki" | first %}
             <section class="garage-option {% if garage.available %}is-available{% else %}is-unavailable{% endif %}" id="suzuki">
                 <h2>Зад Сузуки</h2>
                 {% if garage.available %}{% assign availability_class = "available" %}{% else %}{% assign availability_class = "busy" %}{% endif %}
@@ -318,7 +323,7 @@ permalink: /garages.html
                 </details>
             </section>
 
-            {% assign garage = site.data.garages | where: "id", "podzemieto" | first %}
+            {% assign garage = site.data.garages.items | where: "id", "podzemieto" | first %}
             <section class="garage-option {% if garage.available %}is-available{% else %}is-unavailable{% endif %}" id="podzemieto">
                 <h2>Подземието</h2>
                 {% if garage.available %}{% assign availability_class = "available" %}{% else %}{% assign availability_class = "busy" %}{% endif %}
@@ -343,7 +348,7 @@ permalink: /garages.html
                 </details>
             </section>
 
-            {% assign garage = site.data.garages | where: "id", "stadionat" | first %}
+            {% assign garage = site.data.garages.items | where: "id", "stadionat" | first %}
             <section class="garage-option {% if garage.available %}is-available{% else %}is-unavailable{% endif %}" id="stadionat">
                 <h2>Стадионът</h2>
                 {% if garage.available %}{% assign availability_class = "available" %}{% else %}{% assign availability_class = "busy" %}{% endif %}
