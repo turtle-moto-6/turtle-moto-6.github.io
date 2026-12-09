@@ -6,7 +6,7 @@
 - id: vip
   name: ВИП мото паркинг
   available: false
-  available_label: Резервиран
+  available_label: Зает
   badge_text: Резервиран
 - id: suzuki
   name: Зад Сузуки
