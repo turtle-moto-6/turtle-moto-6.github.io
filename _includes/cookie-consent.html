@@ -1,0 +1,50 @@
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Настройки за бисквитки" hidden>
+    <p>Използваме бисквитки за анализ на посещенията (Google Tag Manager), за да подобряваме услугите си.</p>
+    <div class="cookie-actions">
+        <button type="button" class="cookie-btn cookie-btn-accept" id="cookie-accept">Приемам</button>
+        <button type="button" class="cookie-btn cookie-btn-decline" id="cookie-decline">Само необходими</button>
+    </div>
+</div>
+
+<script>
+    (() => {
+        const STORAGE_KEY = 'tm6_cookie_consent';
+        const banner = document.getElementById('cookie-banner');
+        const acceptBtn = document.getElementById('cookie-accept');
+        const declineBtn = document.getElementById('cookie-decline');
+        const settingsTrigger = document.getElementById('cookie-settings-link');
+
+        function applyConsent(state) {
+            if (typeof gtag === 'function') {
+                gtag('consent', 'update', {
+                    'ad_storage': state,
+                    'ad_user_data': state,
+                    'ad_personalization': state,
+                    'analytics_storage': state
+                });
+            }
+        }
+
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === 'granted' || saved === 'denied') {
+            applyConsent(saved);
+        } else if (banner) {
+            banner.hidden = false;
+        }
+
+        function saveChoice(state) {
+            localStorage.setItem(STORAGE_KEY, state);
+            applyConsent(state);
+            if (banner) banner.hidden = true;
+        }
+
+        if (acceptBtn) acceptBtn.addEventListener('click', () => saveChoice('granted'));
+        if (declineBtn) declineBtn.addEventListener('click', () => saveChoice('denied'));
+        if (settingsTrigger) {
+            settingsTrigger.addEventListener('click', (event) => {
+                event.preventDefault();
+                if (banner) banner.hidden = false;
+            });
+        }
+    })();
+</script>
