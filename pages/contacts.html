@@ -28,15 +28,9 @@ permalink: /contacts.html
         }
     </style>
 
-    <header>
-        <div class="container header-content">
-            <a href="index.html" class="logo">Turtle Moto <span>6</span></a>
-            <nav><a href="index.html">← Начало</a></nav>
-        </div>
-    </header>
     <main class="container">
         <section class="contact-card">
-            <a href="index.html" class="back-link">← Всички услуги</a>
+            <a href="/index.html" class="back-link">← Всички услуги</a>
             <h1>Свържете се с нас</h1>
             <p>Пишете ни за цени, наличност или въпроси относно нашите услуги.</p>
             <div class="contact-item">
@@ -46,6 +40,10 @@ permalink: /contacts.html
             <div class="contact-item">
                 <strong>Viber</strong>
                 <a href="viber://chat?number={{ site.data.contacts.phone_uri | uri_escape }}">Пишете ни във Viber: {{ site.data.contacts.phone }}</a>
+            </div>
+            <div class="contact-item">
+                <strong>Имейл</strong>
+                <a href="mailto:{{ site.data.contacts.email }}">{{ site.data.contacts.email }}</a>
             </div>
             <div class="contact-item">
                 <strong>Facebook</strong>

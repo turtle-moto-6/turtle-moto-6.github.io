@@ -6,16 +6,6 @@ permalink: /trailer.html
 ---
 
 <style>
-    .status-badge {
-        display: inline-block;
-        background-color: #e6f4ea;
-        color: #137333;
-        padding: 5px 15px;
-        font-size: 14px;
-        border-radius: 20px;
-        font-weight: bold;
-        margin-bottom: 25px;
-    }
     ul {
         margin-left: 20px;
         margin-bottom: 20px;
@@ -62,71 +52,35 @@ permalink: /trailer.html
     @media (max-width: 520px) {
         .specs-table th, .specs-table td { padding: 8px 6px; }
     }
-
-    .cta-box {
-        background-color: var(--dark);
-        color: white;
-        padding: 25px;
-        border-radius: 6px;
-        margin-top: 40px;
-        text-align: center;
-    }
-    .cta-box h3 {
-        color: var(--primary);
-        margin-bottom: 10px;
-    }
-    .cta-box p a {
-        color: #ff8a3d;
-        text-decoration: none;
-    }
-    .cta-box p a:hover {
-        color: white;
-        text-decoration: underline;
-    }
-    .cta-btn {
-        display: inline-block;
-        background-color: var(--primary);
-        color: white;
-        padding: 12px 25px;
-        text-decoration: none;
-        border-radius: 5px;
-        font-weight: bold;
-        margin-top: 15px;
-        transition: background 0.3s;
-    }
-    .cta-btn:hover {
-        background-color: #e05500;
-    }
 </style>
-
-    <header>
-        <div class="container header-content">
-            <a href="index.html" class="logo">Turtle Moto <span>6</span></a>
-            <nav>
-                <a href="index.html">← Назад към началото</a>
-            </nav>
-        </div>
-    </header>
 
     <main class="container">
         <div class="content-section">
             <h1>Наем на ремарке Lorries MT-2 за мотори</h1>
             <span class="status-badge">Налично за наемане (1 брой)</span>
             <p><strong>Локация:</strong> Пловдив, район „Южен“</p>
-            
+            <details class="map-toggle"><summary><span class="show-map">▶ Покажи на картата</span><span class="hide-map">▼ Скрий картата</span></summary>
+                <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1188.372644718551!2d24.742060182089705!3d42.11641825114533!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNDLCsDA2JzU4LjEiTiAyNMKwNDQnMzIuNyJF!5e0!3m2!1sen!2sbg!4v1793040412486!5m2!1sen!2sbg"
+                        allowfullscreen
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+            </details>
+
             <p>Имате нужда да транспортирате мотора си до пистата, сервиза или за регистрация в КАТ? Нашето ремарке Lorries MT-2 е специализирано за сигурен транспорт на мотоциклети.</p>
 
             <div class="trailer-gallery" aria-label="Снимки на ремаркето Lorries MT-2">
                 <figure>
-                    <img src="trailer/1/single%20bike.jpg" alt="Мотоциклет, укрепен върху ремарке Lorries MT-2">
+                    <a href="/trailer/1/single%20bike.jpg" target="_blank" rel="noopener"><img src="/trailer/1/single%20bike.jpg" alt="Мотоциклет, укрепен върху ремарке Lorries MT-2"></a>
                     <figcaption>Транспорт на един мотоциклет</figcaption>
                 </figure>
                 <figure>
-                    <img src="trailer/1/two%20bikes.jpg" alt="Два мотоциклета, укрепени върху ремарке Lorries MT-2">
+                    <a href="/trailer/1/two%20bikes.jpg" target="_blank" rel="noopener"><img src="/trailer/1/two%20bikes.jpg" alt="Два мотоциклета, укрепени върху ремарке Lorries MT-2"></a>
                     <figcaption>Ремаркето с два мотоциклета</figcaption>
                 </figure>
                 <figure>
-                    <img src="trailer/1/factory%20image.jpg" alt="Фабрична снимка на ремарке Lorries MT-2">
+                    <a href="/trailer/1/factory%20image.jpg" target="_blank" rel="noopener"><img src="/trailer/1/factory%20image.jpg" alt="Фабрична снимка на ремарке Lorries MT-2"></a>
                     <figcaption>Модел Lorries MT-2</figcaption>
                 </figure>
             </div>
@@ -181,8 +135,8 @@ permalink: /trailer.html
                 <li><strong>За Европейски съюз, 7 дни:</strong> 177.18 евро</li>
             </ul>
 
-            <div class="cta-box">
-                <a href="contacts.html" class="cta-btn">Резервирайте ремаркето сега</a>
-            </div>
+            {% include cta-box.html heading="Резервирайте ремаркето сега" text="Свържете се с нас за наличност, условия и часове за взимане и връщане." %}
         </div>
     </main>
+
+    {% include image-preview.html %}
