@@ -1,0 +1,12 @@
+<header>
+    <div class="container header-content">
+        <a href="/index.html" class="logo">Turtle Moto <span>6</span></a>
+        <nav aria-label="Основна навигация">
+            <a href="/index.html"{% if page.url == "/index.html" or page.url == "/" %} class="is-active"{% endif %}>Начало</a>
+            <a href="/garages.html"{% if page.url == "/garages.html" %} class="is-active"{% endif %}>Гаражи</a>
+            <a href="/trailer.html"{% if page.url == "/trailer.html" %} class="is-active"{% endif %}>Ремарке</a>
+            <a href="/road-coaching.html"{% if page.url == "/road-coaching.html" %} class="is-active"{% endif %}>Обучение</a>
+            <a href="/contacts.html"{% if page.url == "/contacts.html" %} class="is-active"{% endif %}>Контакти</a>
+        </nav>
+    </div>
+</header>

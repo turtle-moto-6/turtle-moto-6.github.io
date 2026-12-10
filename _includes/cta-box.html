@@ -1,0 +1,9 @@
+<div class="cta-box">
+    <h3>{{ include.heading | default: "Свържете се с нас" }}</h3>
+    {% if include.text %}<p>{{ include.text }}</p>{% endif %}
+    <div class="cta-actions">
+        <a href="tel:{{ site.data.contacts.phone_uri }}" class="cta-btn">Обади се: {{ site.data.contacts.phone }}</a>
+        <a href="viber://chat?number={{ site.data.contacts.phone_uri | uri_escape }}" class="cta-btn cta-btn-secondary">Пиши във Viber</a>
+        <a href="mailto:{{ site.data.contacts.email }}" class="cta-btn cta-btn-secondary">Имейл: {{ site.data.contacts.email }}</a>
+    </div>
+</div>
