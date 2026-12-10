@@ -3,10 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% assign page_description = page.description | default: site.description %}
+    {% assign canonical_url = page.url | replace: "index.html", "" | prepend: site.url %}
     <title>{{ page.title | escape }}</title>
-    <link rel="stylesheet" href="/styles.css?v=1">
+    <meta name="description" content="{{ page_description | escape }}">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.title | escape }}">
+    <meta property="og:locale" content="bg_BG">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page_description | escape }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    {% if page.og_image %}
+    <meta property="og:image" content="{{ site.url }}{{ page.og_image }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ site.url }}{{ page.og_image }}">
+    {% else %}
+    <meta name="twitter:card" content="summary">
+    {% endif %}
+    <meta name="twitter:title" content="{{ page.title | escape }}">
+    <meta name="twitter:description" content="{{ page_description | escape }}">
+    <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v=3">
 </head>
 <body class="{{ page.page_class }}">
+    {% include header.html %}
     {{ content }}
 
     <footer id="contact">
@@ -19,12 +39,13 @@
                 <h3><a href="/contacts.html">Контакти</a></h3>
                 <p><strong>Телефон:</strong> <a href="tel:{{ site.data.contacts.phone_uri }}">{{ site.data.contacts.phone }}</a></p>
                 <p><strong>Viber:</strong> <a href="viber://chat?number={{ site.data.contacts.phone_uri | uri_escape }}">{{ site.data.contacts.phone }}</a></p>
+                <p><strong>Имейл:</strong> <a href="mailto:{{ site.data.contacts.email }}">{{ site.data.contacts.email }}</a></p>
                 <p><strong>Facebook:</strong> <a href="{{ site.data.contacts.facebook_url }}" target="_blank" rel="noopener noreferrer">Посетете нашата страница</a></p>
                 <p><strong>Локация:</strong> България, Пловдив</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Turtle Moto 6. Всички права запазени.</p>
+            <p>&copy; 2026 Turtle Moto 6. Всички права запазени. · <a href="#cookie-banner" id="cookie-settings-link" class="footer-cookie-link">Настройки за бисквитки</a></p>
         </div>
     </footer>
 
@@ -43,6 +64,8 @@
             'wait_for_update': 500 // Waits 500ms for CMP/banner script to load before firing tags
         });
     </script>
+
+    {% include cookie-consent.html %}
 
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NFRPS6L6"></script>
     <script>

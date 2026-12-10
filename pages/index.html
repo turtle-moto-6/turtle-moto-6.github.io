@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "Turtle Moto 6 - Мото услуги"
+description: "Гаражи и паркоместа за мотори в Пловдив, наем на специализирано ремарке Lorries MT-2 и индивидуално мото обучение на пътя."
 page_class: "page-index"
 permalink: /index.html
 ---
@@ -133,16 +134,6 @@ permalink: /index.html
 
     </style>
 
-    <header>
-        <div class="container header-content">
-            <a href="/index.html" class="logo">Turtle Moto <span>6</span></a>
-            <nav>
-                <a href="/index.html#services">Услуги</a>
-                <a href="/contacts.html">Контакти</a>
-            </nav>
-        </div>
-    </header>
-
     <section class="hero">
         <div>
             <h1>Turtle Moto 6</h1>
@@ -157,7 +148,9 @@ permalink: /index.html
             <!-- Гаражи -->
             <div class="card active">
                 <div class="card-content">
-                    <span class="card-badge available">{{ site.data.garages.items | size }} локации в Пловдив</span>
+                    {% assign available_garages_count = site.data.garages.items | where: "available", true | size %}
+                    {% assign total_garages_count = site.data.garages.items | size %}
+                    <span class="card-badge available">{{ available_garages_count }} свободни от {{ total_garages_count }} локации в Пловдив</span>
                     <h3 class="card-title">Гаражи и паркоместа</h3>
                     <p>Сигурно и сухо място за вашия мотоциклет. Споделен паркинг с контролиран достъп и отлични условия.</p>
                     <a href="/garages.html" class="btn">Резервирай гараж</a>
