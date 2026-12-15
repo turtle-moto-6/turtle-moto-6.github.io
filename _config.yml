@@ -4,6 +4,7 @@ url: "https://turtle-moto-6.track-hub.com"
 lang: bg
 markdown: kramdown
 exclude:
+  - .agents
   - AGENTS.md
   - docker
   - .gitignore
