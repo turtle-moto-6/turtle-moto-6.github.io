@@ -7,6 +7,8 @@
     {% assign canonical_url = page.url | replace: "index.html", "" | prepend: site.url %}
     <title>{{ page.title | escape }}</title>
     <meta name="description" content="{{ page_description | escape }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="alternate" type="text/plain" title="LLM-friendly site summary" href="/llms.txt">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ site.title | escape }}">
@@ -24,6 +26,25 @@
     <meta name="twitter:title" content="{{ page.title | escape }}">
     <meta name="twitter:description" content="{{ page_description | escape }}">
     <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v=3">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": {{ site.title | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "url": {{ site.url | jsonify }},
+      "telephone": {{ site.data.contacts.phone | jsonify }},
+      "email": {{ site.data.contacts.email | jsonify }},
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Пловдив",
+        "addressCountry": "BG"
+      },
+      "sameAs": [
+        {{ site.data.contacts.facebook_url | jsonify }}
+      ]
+    }
+    </script>
 </head>
 <body class="{{ page.page_class }}">
     {% include header.html %}

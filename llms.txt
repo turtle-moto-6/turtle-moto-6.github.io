@@ -1,0 +1,29 @@
+---
+layout: null
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+Местоположение: Пловдив, България
+Уебсайт: {{ site.url }}
+Език: Български (`bg`)
+
+## Услуги
+
+- [Начало]({{ site.url }}/): Преглед на мото услугите на Turtle Moto 6 в Пловдив.
+- [Наем на гаражи и паркоместа]({{ site.url }}/garages.html): Сигурни мото гаражи и споделени паркоместа в Пловдив с 24/7 достъп, ток, автоматични врати и видеонаблюдение.
+- [Наем на ремарке Lorries MT-2]({{ site.url }}/trailer.html): Наем на леко мото ремарке Lorries MT-2 в Пловдив за превоз на 1 или 2 мотоциклета, ATV или триколка (с категория B).
+- [Мото обучение на пътя]({{ site.url }}/road-coaching.html): Индивидуално мото менторство и обучение на пътя с видео анализ, интерком комуникация и сертифицирани ментори.
+- [Контакти]({{ site.url }}/contacts.html): Телефон, Viber, имейл и Facebook за връзка и резервации.
+
+## Актуална наличност на гаражи (обновено {{ site.data.garages.last_updated }})
+
+{% for garage in site.data.garages.items %}- **{{ garage.name }}** (`{{ garage.id }}`): {% if garage.available %}Свободен{% else %}Зает{% endif %} — {{ garage.badge_text }}
+{% endfor %}
+
+## Контакти
+
+- Телефон / Viber: {{ site.data.contacts.phone }}
+- Имейл: {{ site.data.contacts.email }}
+- Facebook: {{ site.data.contacts.facebook_url }}
