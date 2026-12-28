@@ -84,6 +84,7 @@ permalink: /garages.html
                 <h2>Голямото</h2>
                 {% if garage.available %}{% assign availability_class = "available" %}{% else %}{% assign availability_class = "busy" %}{% endif %}
                 <span class="availability-badge {{ availability_class }}">{{ garage.badge_text }}</span>
+                <p>Гараж подходящ за голи и спортни мотори, до 215см дължина</p>
                 <div class="garage-gallery" aria-label="Снимки на гараж Голямото">
                     <a href="/garages/go01.jpg" target="_blank" rel="noopener"><img src="/garages/go01.jpg" alt="Гараж Голямото – снимка 1" loading="lazy"></a>
                     <a href="/garages/go02.jpg" target="_blank" rel="noopener"><img src="/garages/go02.jpg" alt="Гараж Голямото – снимка 2" loading="lazy"></a>
