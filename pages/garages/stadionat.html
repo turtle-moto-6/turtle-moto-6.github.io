@@ -1,0 +1,36 @@
+---
+layout: default
+title: "Стадионът - Turtle Moto 6"
+description: "Партерен гараж и паркомясто в гр. Пловдив, Стадион Христо Ботев."
+og_image: "/garages/go01.jpg"
+page_class: "page-garages"
+permalink: /garages/stadionat.html
+---
+
+    <style>
+        .garage-back-link {
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+    </style>
+
+    <main class="container">
+        <div class="content-section">
+            <a class="garage-back-link" href="/garages.html">← Обратно към всички гаражи</a>
+
+            {% assign garage = site.data.garages.items | where: "id", "stadionat" | first %}
+            <section class="garage-option {% if garage.available %}is-available{% else %}is-unavailable{% endif %}" id="stadionat">
+                <h1>{{ garage.name }}</h1>
+                {% if garage.available %}{% assign availability_class = "available" %}{% else %}{% assign availability_class = "busy" %}{% endif %}
+                <span class="availability-badge {{ availability_class }}">{{ garage.badge_text }}</span>
+                <p><strong>Тип:</strong> Гараж и паркомясто</p>
+                <p class="garage-location"><strong>Локация:</strong> гр. Пловдив, Стадион „Христо Ботев“</p>
+                <p><strong>Удобства:</strong> 🅿️ Партерен гараж и паркомясто, 📶 Интернет, 🚰 Вода, 🪴 Вода с маркуч, 🧼 Мивка, 🚿 Душ, ♨️ Топла вода, ⚡ Ток 6kw, 🔌 Зарядна станция за електромобили, 📹 Видеонаблюдение, 🚻 Тоалетна</p>
+                <p><strong>Ориентировъчна цена на месец:</strong> 370 евро</p>
+            </section>
+
+            {% include garages-faq.html %}
+
+            {% include cta-box.html heading="Свържете се с нас за цени и наличност" text="Обадете се, пишете ни във Viber или ни изпратете имейл за оглед и резервация." %}
+        </div>
+    </main>
