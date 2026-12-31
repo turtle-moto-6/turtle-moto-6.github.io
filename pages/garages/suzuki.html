@@ -1,0 +1,65 @@
+---
+layout: default
+title: "Зад Сузуки - Turtle Moto 6"
+description: "Паркомясто в гр. Пловдив, бул. Александър Стамболийски, комплекс Южен парк с автоматична врата."
+og_image: "/garages/suzuki/01.jpg"
+page_class: "page-garages"
+permalink: /garages/suzuki.html
+---
+
+    <style>
+        .garage-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin: 14px 0;
+        }
+        .garage-gallery img {
+            display: block;
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .garage-back-link {
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+    </style>
+
+    <main class="container">
+        <div class="content-section">
+            <a class="garage-back-link" href="/garages.html">← Обратно към всички гаражи</a>
+
+            {% assign garage = site.data.garages.items | where: "id", "suzuki" | first %}
+            <section class="garage-option {% if garage.available %}is-available{% else %}is-unavailable{% endif %}" id="suzuki">
+                <h1>{{ garage.name }}</h1>
+                {% if garage.available %}{% assign availability_class = "available" %}{% else %}{% assign availability_class = "busy" %}{% endif %}
+                <span class="availability-badge {{ availability_class }}">{{ garage.badge_text }}</span>
+                <div class="garage-gallery" aria-label="Снимки на гараж Зад Сузуки">
+                    <a href="/garages/suzuki/01.jpg" target="_blank" rel="noopener"><img src="/garages/suzuki/01.jpg" alt="Гараж Зад Сузуки – снимка 1" loading="lazy"></a>
+                    <a href="/garages/suzuki/02.jpg" target="_blank" rel="noopener"><img src="/garages/suzuki/02.jpg" alt="Гараж Зад Сузуки – снимка 2" loading="lazy"></a>
+                </div>
+                <p><strong>Тип:</strong> Паркомясто</p>
+                <p class="garage-location"><strong>Локация:</strong> гр. Пловдив, бул. „Александър Стамболийски“, комплекс „Южен парк“</p>
+                <p><strong>Удобства:</strong> 🚪 Автоматична врата</p>
+                <p><strong>Ориентировъчна цена на месец за мотомясто:</strong> 20 евро</p>
+                <p><strong>Ориентировъчна цена на месец за цялото паркомясто:</strong> 90 евро</p>
+
+                <details class="map-toggle"><summary><span class="show-map">▶ Покажи картата</span><span class="hide-map">▼ Скрий картата</span></summary>
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1188.372644718551!2d24.742060182089705!3d42.11641825114533!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNDLCsDA2JzU4LjEiTiAyNMKwNDQnMzIuNyJF!5e0!3m2!1sen!2sbg!4v1793040412486!5m2!1sen!2sbg"
+                        allowfullscreen
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                    ></iframe>
+                </details>
+            </section>
+
+            {% include garages-faq.html %}
+
+            {% include cta-box.html heading="Свържете се с нас за цени и наличност" text="Обадете се, пишете ни във Viber или ни изпратете имейл за оглед и резервация." %}
+        </div>
+    </main>
+
+    {% include image-preview.html %}
